@@ -7,7 +7,7 @@ export async function PATCH(request, { params }) {
     return NextResponse.json({ error: "Niet ingelogd." }, { status: 401 });
   }
   const body = await request.json().catch(() => ({}));
-  const allowed = ["date", "start_time", "end_time"];
+  const allowed = ["date", "start_time", "end_time", "location", "price"];
   const update = {};
   for (const key of allowed) {
     if (body[key] !== undefined) update[key] = body[key];

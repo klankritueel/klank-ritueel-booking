@@ -132,10 +132,14 @@ function SlotForm({ initial, onSave, onCancel, saving }) {
         onSave(form);
       }}
     >
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0 1rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 1rem" }}>
         <div>
           <label>Datum</label>
           <input type="date" required value={form.date} onChange={set("date")} />
+        </div>
+        <div>
+          <label>Locatie</label>
+          <input required value={form.location} onChange={set("location")} />
         </div>
         <div>
           <label>Begintijd</label>
@@ -144,6 +148,10 @@ function SlotForm({ initial, onSave, onCancel, saving }) {
         <div>
           <label>Eindtijd</label>
           <input type="time" required value={form.end_time} onChange={set("end_time")} />
+        </div>
+        <div>
+          <label>Prijs (€)</label>
+          <input type="number" step="0.01" min="0" required value={form.price} onChange={set("price")} />
         </div>
       </div>
       <div style={{ marginTop: "1rem", display: "flex", gap: "0.6rem" }}>
@@ -370,7 +378,7 @@ function Dashboard({ onLoggedOut }) {
         {addingSlot && (
           <div className="card">
             <SlotForm
-              initial={{ date: "", start_time: "", end_time: "" }}
+              initial={{ date: "", start_time: "", end_time: "", location: "", price: "" }}
               saving={saving}
               onCancel={() => setAddingSlot(false)}
               onSave={createSlot}
@@ -388,6 +396,8 @@ function Dashboard({ onLoggedOut }) {
                     date: slot.date,
                     start_time: slot.start_time.slice(0, 5),
                     end_time: slot.end_time.slice(0, 5),
+                    location: slot.location || "",
+                    price: slot.price ?? "",
                   }}
                   saving={saving}
                   onCancel={() => setEditingSlotId(null)}
@@ -399,6 +409,8 @@ function Dashboard({ onLoggedOut }) {
                     <strong>{formatDate(slot.date)}</strong>
                     <div className="muted">
                       {slot.start_time.slice(0, 5)} - {slot.end_time.slice(0, 5)}
+                      {slot.location ? ` · ${slot.location}` : ""}
+                      {slot.price != null ? ` · €${Number(slot.price).toFixed(2)}` : ""}
                     </div>
                     {slot.booking && (
                       <div className="muted" style={{ marginTop: "0.3rem" }}>

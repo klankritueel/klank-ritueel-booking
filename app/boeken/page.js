@@ -186,7 +186,11 @@ export default function BoekenPage() {
                     <strong>{formatDate(slot.date)}</strong>
                     <div className="muted">
                       {slot.start_time.slice(0, 5)} - {slot.end_time.slice(0, 5)}
+                      {slot.location ? ` · ${slot.location}` : ""}
                     </div>
+                    {slot.price != null && (
+                      <div className="muted">€{Number(slot.price).toFixed(2)}</div>
+                    )}
                   </div>
                   <button
                     className="btn"

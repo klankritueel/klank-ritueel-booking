@@ -32,9 +32,15 @@ create table if not exists availability_slots (
   date date not null,
   start_time time not null,
   end_time time not null,
+  location text,
+  price numeric(10,2),
   is_booked boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+-- Bestaande database? Draai dan alleen dit in Supabase -> SQL Editor:
+-- alter table availability_slots add column if not exists location text;
+-- alter table availability_slots add column if not exists price numeric(10,2);
 
 -- Boeking van een 1-op-1 tijdslot
 create table if not exists individual_bookings (

@@ -46,15 +46,15 @@ export async function POST(request) {
     return NextResponse.json({ error: "Niet ingelogd." }, { status: 401 });
   }
   const body = await request.json().catch(() => ({}));
-  const { date, start_time, end_time } = body;
-  if (!date || !start_time || !end_time) {
+  const { date, start_time, end_time, location, price } = body;
+  if (!date || !start_time || !end_time || !location || price == null || price === "") {
     return NextResponse.json({ error: "Niet alle velden zijn ingevuld." }, { status: 400 });
   }
 
   const supabase = supabaseServer();
   const { data, error } = await supabase
     .from("availability_slots")
-    .insert({ date, start_time, end_time })
+    .insert({ date, start_time, end_time, location, price })
     .select()
     .single();
 

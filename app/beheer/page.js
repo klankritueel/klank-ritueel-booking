@@ -166,6 +166,23 @@ function SlotForm({ initial, onSave, onCancel, saving }) {
   );
 }
 
+// Slaat op en toont een melding als dat niet lukt. Geeft true terug bij succes.
+async function saveData(url, method, form) {
+  try {
+    const res = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
+    if (res.ok) return true;
+    const data = await res.json().catch(() => ({}));
+    alert(`Opslaan is niet gelukt (${res.status}): ${data.error || "onbekende fout"}`);
+  } catch (err) {
+    alert(`Opslaan is niet gelukt: ${err.message}`);
+  }
+  return false;
+}
+
 function Dashboard({ onLoggedOut }) {
   const [sessions, setSessions] = useState(null);
   const [slots, setSlots] = useState(null);
@@ -190,24 +207,18 @@ function Dashboard({ onLoggedOut }) {
 
   async function createSession(form) {
     setSaving(true);
-    await fetch("/api/sessions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
+    const ok = await saveData("/api/sessions", "POST", form);
     setSaving(false);
+    if (!ok) return;
     setAddingSession(false);
     loadData();
   }
 
   async function updateSession(id, form) {
     setSaving(true);
-    await fetch(`/api/sessions/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
+    const ok = await saveData(`/api/sessions/${id}`, "PATCH", form);
     setSaving(false);
+    if (!ok) return;
     setEditingSessionId(null);
     loadData();
   }
@@ -220,24 +231,18 @@ function Dashboard({ onLoggedOut }) {
 
   async function createSlot(form) {
     setSaving(true);
-    await fetch("/api/availability", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
+    const ok = await saveData("/api/availability", "POST", form);
     setSaving(false);
+    if (!ok) return;
     setAddingSlot(false);
     loadData();
   }
 
   async function updateSlot(id, form) {
     setSaving(true);
-    await fetch(`/api/availability/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
+    const ok = await saveData(`/api/availability/${id}`, "PATCH", form);
     setSaving(false);
+    if (!ok) return;
     setEditingSlotId(null);
     loadData();
   }
